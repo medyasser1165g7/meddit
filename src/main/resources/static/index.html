@@ -228,7 +228,7 @@
       function button(label, className, action) {
         const element = node("button", className || "button", label);
         element.type = "button";
-        if (action) element.addEventListener("click", action);
+        if (action) element.addEventListener("click", () => action());
         return element;
       }
 
@@ -727,7 +727,7 @@
         else navigate(view);
       }));
       accountButton.addEventListener("click", openAuth);
-      document.getElementById("hero-write").addEventListener("click", openEditor);
+      document.getElementById("hero-write").addEventListener("click", () => openEditor());
       syncAccount();
       render();
     })();
