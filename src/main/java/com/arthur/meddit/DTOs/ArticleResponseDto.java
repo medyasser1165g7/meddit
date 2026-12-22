@@ -1,7 +1,5 @@
 package com.arthur.meddit.DTOs;
 
-import com.arthur.meddit.Entities.User;
-
 import java.time.OffsetDateTime;
 
 public record ArticleResponseDto(
@@ -10,5 +8,5 @@ public record ArticleResponseDto(
         String content,
         OffsetDateTime createdAt,
         OffsetDateTime updatedAt,
-        String user
+        String author
 ) {}

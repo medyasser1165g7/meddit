@@ -26,8 +26,7 @@ public class Article {
 
     private OffsetDateTime createdAt, updatedAt;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
-
 }
