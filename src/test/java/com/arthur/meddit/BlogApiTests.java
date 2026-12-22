@@ -40,6 +40,7 @@ class BlogApiTests {
         var stored = userRepository.findByEmail(email).orElseThrow();
         org.junit.jupiter.api.Assertions.assertNotEquals(PASSWORD, stored.getPasswordHash());
         org.junit.jupiter.api.Assertions.assertTrue(passwordEncoder.matches(PASSWORD, stored.getPasswordHash()));
+        org.junit.jupiter.api.Assertions.assertTrue(stored.getLegacyActive());
 
         register(username + "other", email, 409);
         register(username, username + "other@example.test", 409);

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.time.OffsetDateTime;
 
@@ -34,4 +35,8 @@ public class User {
 
     @Column(nullable = false)
     private OffsetDateTime createdAt;
+
+    @Column(name = "active", nullable = false)
+    @ColumnDefault("true")
+    private Boolean legacyActive = true;
 }

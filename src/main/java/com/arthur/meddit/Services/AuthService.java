@@ -36,6 +36,7 @@ public class AuthService {
         user.setPasswordHash(passwordEncoder.encode(request.password()));
         user.setRole("ROLE_USER");
         user.setCreatedAt(OffsetDateTime.now());
+        user.setLegacyActive(true);
         return toResponse(userRepository.save(user));
     }
 
