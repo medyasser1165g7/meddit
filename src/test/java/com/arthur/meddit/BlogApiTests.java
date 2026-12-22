@@ -67,7 +67,7 @@ class BlogApiTests {
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.status").value(401))
                 .andExpect(jsonPath("$.path").value("/api/articles"))
-                .andExpect(header().string("WWW-Authenticate", containsString("Basic")));
+                .andExpect(header().doesNotExist("WWW-Authenticate"));
         mockMvc.perform(post("/api/articles").with(httpBasic(email, PASSWORD))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"title\":\" \",\"content\":\"Missing a title\"}"))

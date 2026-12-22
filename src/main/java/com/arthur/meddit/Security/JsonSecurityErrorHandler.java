@@ -26,7 +26,6 @@ public class JsonSecurityErrorHandler implements AuthenticationEntryPoint, Acces
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response,
                          AuthenticationException exception) throws IOException {
-        response.setHeader("WWW-Authenticate", "Basic realm=\"Meddit\"");
         write(response, request, HttpStatus.UNAUTHORIZED, "Authentication is required.");
     }
 
