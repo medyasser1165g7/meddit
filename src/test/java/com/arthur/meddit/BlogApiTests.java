@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -31,6 +32,9 @@ class BlogApiTests {
 
     @Autowired
     private ArticleRepository articleRepository;
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -146,6 +150,11 @@ class BlogApiTests {
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         long commentId = Long.parseLong(created.replaceAll(".*\"id\":(\\d+).*", "$1"));
+        var storedAuthors = jdbcTemplate.queryForMap(
+                "select user_id as canonical_author, author_id as compatibility_author from comments where id = ?",
+                commentId);
+        org.junit.jupiter.api.Assertions.assertEquals(
+                storedAuthors.get("canonical_author"), storedAuthors.get("compatibility_author"));
 
         mockMvc.perform(get("/api/articles/{id}/comments", articleId))
                 .andExpect(status().isOk())

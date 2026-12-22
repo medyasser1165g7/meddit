@@ -36,6 +36,7 @@ public class CommentService {
         Comment comment = new Comment();
         comment.setArticle(article);
         comment.setAuthor(author);
+        comment.setCompatibilityAuthor(author);
         comment.setContent(request.content());
         comment.setCreatedAt(OffsetDateTime.now());
         return toResponse(commentRepository.save(comment));
