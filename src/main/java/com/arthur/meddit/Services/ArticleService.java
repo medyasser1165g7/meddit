@@ -54,6 +54,7 @@ public class ArticleService {
         article.setTitle(request.title().trim());
         article.setContent(request.content());
         article.setCreatedAt(OffsetDateTime.now());
+        article.setLegacyStatus("PUBLISHED");
         article.setUser(author);
         return toDetail(articleRepository.save(article));
     }

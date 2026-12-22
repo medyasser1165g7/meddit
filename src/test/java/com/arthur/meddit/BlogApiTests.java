@@ -1,6 +1,7 @@
 package com.arthur.meddit;
 
 import com.arthur.meddit.Repositories.UserRepository;
+import com.arthur.meddit.Repositories.ArticleRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -29,6 +30,9 @@ class BlogApiTests {
     private UserRepository userRepository;
 
     @Autowired
+    private ArticleRepository articleRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @Test
@@ -52,6 +56,8 @@ class BlogApiTests {
         String email = username + "@example.test";
         register(username, email);
         long articleId = createArticle(email, "Public story", "Visible to everyone.");
+        org.junit.jupiter.api.Assertions.assertEquals(
+                "PUBLISHED", articleRepository.findById(articleId).orElseThrow().getLegacyStatus());
 
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
